@@ -21,6 +21,26 @@ local function GET__sounds_folder()
 	return script.Parent.Parent.Parent.Sounds
 end
 
+-- get the inputted value
+local function GET__inputted_value()
+	return GET__values_folder().InputtedValue.Value
+end
+
+-- get the key value
+local function GET__key_value()
+	return GET__values_folder().KeyValue.Value
+end
+
+-- set the inputted value
+local function SET__inputted_value(value)
+	GET__values_folder().InputtedValue.Value = value
+end
+
+-- set the key value
+local function SET__key_value(value)
+	GET__values_folder().KeyValue.Value = value
+end
+
 --[[
 	Assets
 ]]
@@ -77,13 +97,10 @@ local assets = {
 			pushed = "2761987",
 			not_pushed = "2761987"
 		}
-	},
-	sounds = {
-		beep = "762117042"
 	}
 }
 
--- calcaulate asset_ID string
+-- calculate asset_ID string
 local function CALCULATE__asset_ID_string(asset_ID)
 	return "rbxassetid://" .. asset_ID
 end
@@ -107,6 +124,12 @@ local function CALCULATE__button_name(button_ID)
 	return "B" .. button_ID
 end
 
+-- append button press digit
+local function APPEND__digit(button_ID)
+	-- append digit
+	SET__inputted_value(GET__inputted_value() .. tostring(button_ID))
+end
+
 -- set button texture
 local function SET__button_texture(button_ID, asset_ID)
 	-- change texture
@@ -126,6 +149,36 @@ local function HANDLE__click(button_ID)
 	
 	-- change to unpushed texture
 	SET__button_texture(button_ID, assets.buttons[CALCULATE__button_name(button_ID)].not_pushed)
+	
+	-- act upon key press
+	if button_ID < 10 then
+		-- append digit
+		APPEND__digit(button_ID)
+	elseif button_ID == 10 then
+		-- clear input
+		SET__inputted_value("")
+		
+		-- DEBUG
+		print("Input Cleared!")
+	elseif button_ID == 11 then
+		-- check to see if correct input was entered
+		if GET__inputted_value() == GET__key_value() then
+			-- congratulations! you entered the correct code
+			print("Congratulations! You entered the correct code!")
+			
+			-- add code here for when correct code is entered
+			-- TODO
+		else
+			-- incorrect code
+			print("I'm afraid that '" .. GET__inputted_value() .. "' is not the correct code.")
+			
+			-- add code here for when incorrect code is entered
+			-- TODO
+		end
+		
+		-- clear code
+		SET__inputted_value("")
+	end
 end
 
 -- handle clicks
