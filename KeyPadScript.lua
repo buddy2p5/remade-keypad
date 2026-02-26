@@ -1,0 +1,140 @@
+--[[
+	Key Pad Script
+]]
+
+--[[
+	Wrapper Functions
+]]
+
+-- get scripting values
+local function GET__values_folder()
+	return script.Parent.Parent.Values
+end
+
+-- get buttons folder
+local function GET__buttons_folder()
+	return script.Parent.Parent.Parent.Buttons
+end
+
+-- get sounds folder
+local function GET__sounds_folder()
+	return script.Parent.Parent.Parent.Sounds
+end
+
+--[[
+	Assets
+]]
+
+-- button texture assets
+local assets = {
+	-- buttons
+	buttons = {
+		B0 = {
+			pushed = "2767674",
+			not_pushed = "2761903"
+		},
+		B1 = {
+			pushed = "2767677",
+			not_pushed = "2761913"
+		},
+		B2 = {
+			pushed = "2767680",
+			not_pushed = "2761922"
+		},
+		B3 = {
+			pushed = "2767686",
+			not_pushed = "2761927"
+		},
+		B4 = {
+			pushed = "2767693",
+			not_pushed = "2761938"
+		},
+		B5 = {
+			pushed = "2767695",
+			not_pushed = "2761943"
+		},
+		B6 = {
+			pushed = "2767699",
+			not_pushed = "2761948"
+		},
+		B7 = {
+			pushed = "2767701",
+			not_pushed = "2761956"
+		},
+		B8 = {
+			pushed = "2767707",
+			not_pushed = "2761961"
+		},
+		B9 = {
+			pushed = "2767714",
+			not_pushed = "2761971"
+		},
+		B10 = {
+			pushed = "2761996",
+			not_pushed = "2761996"
+		},
+		B11 = {
+			pushed = "2761987",
+			not_pushed = "2761987"
+		}
+	},
+	sounds = {
+		beep = "762117042"
+	}
+}
+
+-- calcaulate asset_ID string
+local function CALCULATE__asset_ID_string(asset_ID)
+	return "rbxassetid://" .. asset_ID
+end
+
+--[[
+	Play Sound
+]]
+
+-- play sound
+function PLAY__sound(name)
+	-- play sound
+	GET__sounds_folder():FindFirstChild(name):Play()
+end
+
+--[[
+	Functionality
+]]
+
+-- calculate button name
+local function CALCULATE__button_name(button_ID)
+	return "B" .. button_ID
+end
+
+-- set button texture
+local function SET__button_texture(button_ID, asset_ID)
+	-- change texture
+	GET__buttons_folder():FindFirstChild(CALCULATE__button_name(button_ID)).Decal.Texture = CALCULATE__asset_ID_string(asset_ID)
+end
+
+-- handle one click
+local function HANDLE__click(button_ID)
+	-- change to pushed texture
+	SET__button_texture(button_ID, assets.buttons[CALCULATE__button_name(button_ID)].pushed)
+	
+	-- play audio
+	PLAY__sound("Beep")
+	
+	-- hold button down
+	wait(0.1)
+	
+	-- change to unpushed texture
+	SET__button_texture(button_ID, assets.buttons[CALCULATE__button_name(button_ID)].not_pushed)
+end
+
+-- handle clicks
+local function HANDLE__clicks()
+	-- setup click events
+	for button_ID = 0, 11 do
+		GET__buttons_folder()[CALCULATE__button_name(button_ID)].ClickDetector.MouseClick:Connect(function() HANDLE__click(button_ID) end)
+	end
+end
+
+-- init keypad
+HANDLE__clicks()
